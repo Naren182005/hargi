@@ -15,75 +15,91 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const DEFAULT_CARDS: StackSpreadCard[] = [
-  // 1: Top-left Cardamom
+  // 1: Top-left Masala Puri
   {
-    item: { src: "/products/green-cardamom.jpg", alt: "Premium Green Cardamom", label: "Green Cardamom" },
+    item: {
+      src: "https://images.openai.com/static-rsc-4/zbgHEt20lOJNdwZV1GZo6i26Bs4q-WzDeO2OLrHfeu4rWzBWJ651X2MPbPgrdQOi5Pj7sb4fJGTNU_qKjPk1bddmf9peCt7I3JFeCsmbqRYVqQVk-a9zcmgU7A-7hDoXR3aYRMniE4LbWLw3vk6TZ_SDhtrIqHaaZ0Mg6QvXb7I?purpose=inline",
+      alt: "Hot & Tangy Masala Puri",
+      label: "Masala Puri • ₹60",
+    },
     stackOffset: { x: -8, y: -10 },
     stackRotate: -18,
-    target: { x: -33, y: -30, rotate: -5, scale: 1.0, w: 20, h: 26 },
+    target: { x: -34, y: -31, rotate: -6, scale: 1.0, w: 19, h: 24 },
     targetSm: { x: -22, y: -40 },
     z: 2,
   },
-  // 2: Top-right Coffee
+  // 2: Top-centre Cheese Pav Bhaji
   {
-    item: { src: "/products/specialty-coffee.png", alt: "Specialty Indian Coffee", label: "Specialty Coffee" },
-    stackOffset: { x: 14, y: -10 },
-    stackRotate: 20,
-    target: { x: 33, y: -30, rotate: 5, scale: 1.0, w: 20, h: 26 },
-    targetSm: { x: 22, y: -40 },
-    z: 3,
-  },
-  // 3: Mid-left Black Pepper
-  {
-    item: { src: "/products/black-pepper.jpg", alt: "Malabar Black Pepper", label: "Black Pepper" },
-    stackOffset: { x: -16, y: 0 },
-    stackRotate: -4,
-    target: { x: -38, y: 0, rotate: -3, scale: 1.0, w: 20, h: 26 },
-    targetSm: { x: -22, y: -19 },
-    z: 4,
-  },
-  // 4: Top-centre Turmeric
-  {
-    item: { src: "/products/turmeric.png", alt: "Pure Indian Turmeric", label: "Pure Turmeric" },
+    item: {
+      src: "https://images.openai.com/static-rsc-4/HPensU6zquhlb9IrM8Wv9Oryen1woJndCyq7Ts1Qa4FK6Mn6vabc7-yei3l9EIRTZ-tG0-I930349OCSax8pWvNPlP9ujXWTcm4ZegiHPIJzIgRtJXwHBiy5U5CIv8E1TntvxycAKpbt22NE1esju8vfXicytXDL5sNLQVoH6y0?purpose=inline",
+      alt: "Melted Cheese Pav Bhaji",
+      label: "Cheese Pav Bhaji • ₹130",
+    },
     stackOffset: { x: 1, y: -10 },
     stackRotate: -2,
-    target: { x: 0, y: -34, rotate: 0, scale: 1.0, w: 20, h: 26 },
-    targetSm: { x: 22, y: -19 },
+    target: { x: 0, y: -36, rotate: 0, scale: 1.0, w: 19, h: 24 },
+    targetSm: { x: 22, y: -40 },
     z: 5,
   },
-  // 5: Mid-right Coconuts
+  // 3: Top-right Bhel Puri (Masala Style)
   {
-    item: { src: "/products/coconut.jpg", alt: "Fresh Whole Coconuts", label: "Fresh Coconuts" },
+    item: {
+      src: "https://images.openai.com/static-rsc-4/zS5mF32eGty82AtN4FAmwn7ovdm_5QPp_Xywc8BviIZlhF5AtfaQUVChyUx_TnqeBXLmVknm0ZIhzLL_CGIWkr0sLryOHMTI0EDTb9_1scWhm0maFxEJB2tY57ikSQ7K8HweHzuJW8-o854_UctvWpa1BJxmGRrXViXm6f7bJLA?purpose=inline",
+      alt: "Masala-Tossed Bhel Puri (No Chutney)",
+      label: "Bhel Puri (Masala Style) • ₹60",
+    },
+    stackOffset: { x: 14, y: -10 },
+    stackRotate: 20,
+    target: { x: 34, y: -31, rotate: 6, scale: 1.0, w: 19, h: 24 },
+    targetSm: { x: -22, y: -19 },
+    z: 3,
+  },
+  // 4: Mid-left Dahi Puri
+  {
+    item: {
+      src: "https://images.openai.com/static-rsc-4/3ClQZXom6eESBFwKpadcNlScM6kt2nUlGLp5kh4UJ3hQsQ0UoMuIJdRN1rIAIFidRbQt4yIF2ASn5_KXM4iX4o5pRDCMy7oou3Jep5tebqIdB5sVPk5oT1XrLsv0OV6hp0eDzmRj9t6VPHIWRReH67gRFgvcm8VRYvmEAFGbnjU?purpose=inline",
+      alt: "Chilled Creamy Dahi Puri",
+      label: "Dahi Puri • ₹80",
+    },
+    stackOffset: { x: -16, y: 0 },
+    stackRotate: -4,
+    target: { x: -39, y: 0, rotate: -3, scale: 1.0, w: 19, h: 24 },
+    targetSm: { x: 22, y: -19 },
+    z: 4,
+  },
+  // 5: Mid-right Pani Puri (Mint Splash)
+  {
+    item: { src: "/sequence/frame_0060.png", alt: "Spicy Mint Pani Puri", label: "Pani Puri • ₹60" },
     stackOffset: { x: 18, y: 1 },
     stackRotate: 6,
-    target: { x: 38, y: 0, rotate: 3, scale: 1.0, w: 20, h: 26 },
+    target: { x: 39, y: 0, rotate: 3, scale: 1.0, w: 19, h: 24 },
     targetSm: { x: -22, y: 20 },
     z: 6,
   },
-  // 6: Bottom-left Coco Peat Blocks (Wide left)
+  // 6: Bottom-left Classic Butter Pav Bhaji
   {
-    item: { src: "/products/coco-peat-blocks.jpg", alt: "5kg Coco Peat Blocks", label: "Coco Peat Blocks" },
+    item: { src: "/sequence/frame_0035.png", alt: "Classic Butter Pav Bhaji", label: "Butter Pav Bhaji • ₹100" },
     stackOffset: { x: -6, y: 10 },
     stackRotate: 6,
-    target: { x: -36, y: 32, rotate: -4, scale: 1.0, w: 19, h: 25 },
-    targetSm: { x: -22, y: 40 },
+    target: { x: -34, y: 31, rotate: -5, scale: 1.0, w: 19, h: 24 },
+    targetSm: { x: 22, y: 20 },
     z: 7,
   },
-  // 7: Bottom-centre Cashews (Centered)
+  // 7: Bottom-centre Mirchi Spl Spicy Chaat
   {
-    item: { src: "/products/cashew-nuts.jpg", alt: "Export Grade Cashews", label: "Premium Cashews" },
-    stackOffset: { x: 8, y: 7 },
-    stackRotate: 3,
-    target: { x: 0, y: 34, rotate: 0, scale: 1.0, w: 19, h: 25 },
-    targetSm: { x: 22, y: 20 },
+    item: { src: "/sequence/frame_0040.png", alt: "Mirchi Spl Spicy Chaat", label: "Mirchi Spl Spicy • ₹60" },
+    stackOffset: { x: 4, y: 10 },
+    stackRotate: -2,
+    target: { x: 0, y: 36, rotate: 0, scale: 1.0, w: 19, h: 24 },
+    targetSm: { x: -22, y: 40 },
     z: 8,
   },
-  // 8: Bottom-right Ceylon Cinnamon (Wide right)
+  // 8: Bottom-right Sev Puri & Papdi
   {
-    item: { src: "/products/cinnamon.png", alt: "Ceylon Cinnamon", label: "Ceylon Cinnamon" },
-    stackOffset: { x: 20, y: 12 },
+    item: { src: "/sequence/frame_0048.png", alt: "Crispy Sev Puri", label: "Sev Puri • ₹65" },
+    stackOffset: { x: 16, y: 12 },
     stackRotate: -7,
-    target: { x: 36, y: 32, rotate: 4, scale: 1.0, w: 19, h: 25 },
+    target: { x: 34, y: 31, rotate: 5, scale: 1.0, w: 19, h: 24 },
     targetSm: { x: 22, y: 40 },
     z: 9,
   },
@@ -104,7 +120,7 @@ const parallaxDepth = (i: number, total: number) =>
   total <= 1 ? 1 : 0.55 + (i / (total - 1)) * 0.75;
 
 const DEFAULT_SUB =
-  "Rooted in Tamil Nadu's coconut heartland, we partner directly with local farmers to process and deliver world-class coconut derivatives and agro products with full farm-to-port traceability.";
+  "Serving Coimbatore from 29-525, Vysial Street, Town Hall — freshly prepared chaats, masala-tossed Bhel (never chutney), samosas, kachoris, pav bhaji & chilled mojitos.";
 
 const RESPONSIVE = {
   desktop: {
@@ -325,12 +341,12 @@ export function StackSpreadStage({
   cards = DEFAULT_CARDS,
   title,
   subtitle,
-  scrollLength = 280,
-  bgColor = "#f4f8f4",
+  scrollLength = 360,
+  bgColor = "#FFFDF5",
   clusterRotation = true,
   stackScale = 0.82,
   cardRadius = 16,
-  textColor = "#0f5132",
+  textColor = "#DC2626",
   textFadeStart = 0.25,
   showScrollHint = true,
 }: StackSpreadStageProps) {
@@ -351,9 +367,9 @@ export function StackSpreadStage({
   );
 
   const progress = useSpring(rawProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.1,
+    stiffness: 80,
+    damping: 28,
+    mass: 0.22,
   });
 
   const [spread, setSpread] = useState(false);
@@ -388,13 +404,13 @@ export function StackSpreadStage({
             <div className="w-full text-center">{title}</div>
           ) : (
             <h2
-              className="w-full whitespace-pre-line text-[4.2vw] font-extrabold leading-tight tracking-tight max-md:text-[8vw] font-sans drop-shadow-sm"
+              className="w-full whitespace-pre-line text-[4.2vw] font-black leading-tight tracking-tight max-md:text-[8vw] font-sans drop-shadow-sm"
               style={{ color: textColor }}
             >
-              HarGi Agro:
+              Mirchi Chaats:
               <br />
-              <span className="text-[#2d6a4f] font-light">
-                Premium Global Exports
+              <span className="text-[#1E0B0E] font-extrabold">
+                Hot, Tangy &amp; Crunchy
               </span>
             </h2>
           )}
@@ -476,12 +492,12 @@ export default function StackSpread({
   cards = DEFAULT_CARDS,
   title,
   subtitle,
-  scrollLength = 280,
-  bgColor = "#f4f8f4",
+  scrollLength = 360,
+  bgColor = "#FFFDF5",
   clusterRotation = true,
   stackScale = 0.82,
   cardRadius = 16,
-  textColor = "#0f5132",
+  textColor = "#DC2626",
   textFadeStart = 0.25,
   showScrollHint = true,
 }: StackSpreadProps) {

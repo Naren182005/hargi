@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback, createContext, useContext } from "react";
 import { useScroll, useMotionValueEvent, useSpring, MotionValue } from "framer-motion";
+import { ThreeBackdrop } from "./ThreeBackdrop";
 
 interface ScrollyContextType {
   scrollYProgress: MotionValue<number>;
@@ -16,19 +17,25 @@ export const useScrolly = () => {
 
 interface ScrollyCanvasProps {
   totalFrames?: number;
+  startFrame?: number;
+  framePaths?: string[];
   onProgressUpdate?: (progress: number) => void;
   onLoadingProgress?: (loaded: number, total: number) => void;
   children?: React.ReactNode | ((scrollYProgress: MotionValue<number>) => React.ReactNode);
 }
 
 export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
-  totalFrames = 51,
+  totalFrames: propTotalFrames = 68,
+  startFrame = 22,
+  framePaths,
   onProgressUpdate,
   onLoadingProgress,
   children,
 }) => {
+  const totalFrames = framePaths && framePaths.length > 0 ? framePaths.length : propTotalFrames;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const featherCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef<number>(0);
   const animationFrameIdRef = useRef<number | null>(null);
@@ -40,19 +47,19 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     offset: ["start start", "end end"],
   });
 
-  // Inertia spring smoothing tuned to track Lenis momentum without lag or oscillation
+  // Smooth cinematic spring damping so rapid wheel ticks glide through every food frame
   const smoothProgress = useSpring(rawScrollProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.1,
+    stiffness: 75,
+    damping: 28,
+    mass: 0.25,
     restDelta: 0.0001,
   });
 
-  // Render a specific frame with object-fit: cover math
+  // Render a specific frame with object-fit: cover math on desktop, and feathered 3D blend on mobile
   const renderFrame = useCallback((frameIndex: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     // Clamp index
@@ -104,21 +111,60 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     let offsetX = 0;
     let offsetY = 0;
 
-    if (canvasAspect > imgAspect) {
-      // Canvas is wider than image: scale to canvas width
+    if (canvasAspect < 1.1) {
+      // Portrait / Mobile view: Clear canvas so the Three.js 3D WebGL scene behind shines through,
+      // then draw the 16:9 frame with a smooth feathered top/bottom alpha mask (zero hard rectangle seam!)
+      ctx.clearRect(0, 0, w, h);
+
+      renderW = w;
+      renderH = Math.round(w / imgAspect);
+      offsetX = 0;
+      offsetY = Math.round((h - renderH) / 2);
+
+      if (!featherCanvasRef.current) {
+        featherCanvasRef.current = document.createElement("canvas");
+      }
+      const fc = featherCanvasRef.current;
+      if (fc.width !== renderW || fc.height !== renderH) {
+        fc.width = renderW;
+        fc.height = renderH;
+      }
+      const fctx = fc.getContext("2d");
+      if (fctx) {
+        fctx.clearRect(0, 0, renderW, renderH);
+        fctx.globalCompositeOperation = "source-over";
+        fctx.drawImage(img, 0, 0, imgW, imgH, 0, 0, renderW, renderH);
+
+        // Soft vertical feather mask on top & bottom 14% so it melts into the Three.js 3D world
+        fctx.globalCompositeOperation = "destination-in";
+        const maskGrad = fctx.createLinearGradient(0, 0, 0, renderH);
+        maskGrad.addColorStop(0, "rgba(0,0,0,0)");
+        maskGrad.addColorStop(0.14, "rgba(0,0,0,1)");
+        maskGrad.addColorStop(0.86, "rgba(0,0,0,1)");
+        maskGrad.addColorStop(1, "rgba(0,0,0,0)");
+        fctx.fillStyle = maskGrad;
+        fctx.fillRect(0, 0, renderW, renderH);
+        fctx.globalCompositeOperation = "source-over";
+
+        ctx.drawImage(fc, offsetX, offsetY);
+      } else {
+        ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, renderW, renderH);
+      }
+      return;
+    } else if (canvasAspect > imgAspect) {
+      // Landscape wider than image: scale to canvas width
       renderW = w;
       renderH = w / imgAspect;
       offsetY = (h - renderH) / 2;
     } else {
-      // Canvas is taller than image: scale to canvas height
+      // Landscape taller than image: scale to canvas height
       renderH = h;
       renderW = h * imgAspect;
       offsetX = (w - renderW) / 2;
     }
 
-    // Only clear letterbox bars if the image does not cover the full canvas
     if (renderW < w || renderH < h || offsetX > 0 || offsetY > 0) {
-      ctx.fillStyle = "#050505";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, w, h);
     }
 
@@ -156,8 +202,11 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     let loadedCounter = 0;
 
     const getFramePath = (index: number) => {
-      const padded = String(index + 1).padStart(4, "0");
-      return `/sequence/frame_${padded}.jpg`;
+      if (framePaths && framePaths.length > 0) {
+        return framePaths[index];
+      }
+      const padded = String(index + startFrame).padStart(4, "0");
+      return `/sequence/frame_${padded}.png`;
     };
 
     // Helper to decode image off main thread to prevent scrolling jank
@@ -211,7 +260,7 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
         cancelAnimationFrame(animationFrameIdRef.current);
       }
     };
-  }, [totalFrames, handleResize, renderFrame, onLoadingProgress]);
+  }, [totalFrames, startFrame, framePaths, handleResize, renderFrame, onLoadingProgress]);
 
   // Subscribe to Framer Motion spring-smoothed scroll changes
   useMotionValueEvent(smoothProgress, "change", (latestProgress) => {
@@ -237,25 +286,22 @@ export const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({
     <div
       ref={containerRef}
       id="hero"
-      className="relative h-[450vh] w-full bg-background"
+      className="relative h-[520vh] md:h-[760vh] w-full bg-white"
     >
       {/* Sticky viewport frame */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-white">
+        {/* Live Three.js 3D Particle & Color-Matched WebGL Stage for Mobile Portrait */}
+        <ThreeBackdrop scrollProgress={smoothProgress} />
+
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 block h-full w-full object-cover"
+          className="relative z-[1] block h-full w-full"
           style={{
-            backgroundColor: "#030705",
+            backgroundColor: "transparent",
             opacity: isFirstFrameLoaded ? 1 : 0.4,
             transition: "opacity 0.6s ease-out",
           }}
         />
-
-        {/* Cinematic Vignette & Edge Blending into background */}
-        <div className="canvas-vignette absolute inset-0 z-[5]" />
-
-        {/* Subtle emerald glow accent that breathes with the background */}
-        <div className="pointer-events-none absolute -bottom-32 left-1/2 h-[450px] w-[800px] -translate-x-1/2 rounded-full bg-brand-emerald/10 blur-[140px]" />
 
         {/* Narrative Parallax Overlay sitting at z-10 with smoothed scroll progress */}
         <ScrollyContext.Provider value={{ scrollYProgress: smoothProgress }}>

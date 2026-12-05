@@ -8,38 +8,33 @@ import { SmoothScrollProvider } from "@/components/UI/SmoothScrollProvider";
 import { DevAutoRefresh } from "@/components/DevAutoRefresh";
 
 export const metadata: Metadata = {
-  title: "HarGi Agro Products — Premium Agro Products Exporter from India",
+  title: "MIRCHI CHAATS — Hot, Tangy & Crunchy | Best Chaat Shop in Coimbatore",
   description:
-    "HarGi Agro Products Private Limited is an India-based premier agro products company sourcing and exporting quality coconut derivatives, traditional jaggery, authentic spices, single-origin coffee, and superfoods to international buyers.",
+    "Mirchi Chaats at 29-525, Vysial Street, Town Hall, Coimbatore (641001). Freshly prepared, tasty and affordable street food — Masala Puri, Masala-style Bhel Puri (no chutney), Dahi Puri, Cheese Pav Bhaji & Franchise opportunities. Rated 4.3/5 across 502+ Google reviews.",
   keywords: [
-    "HarGi Agro",
-    "HarGi Agro Products Private Limited",
-    "hagitechsol.com",
-    "Coconut Products Exporter India",
-    "Virgin Coconut Oil",
-    "Traditional Jaggery Exporter",
-    "Indian Spices Exporter",
-    "Tellicherry Black Pepper",
-    "Alleppey Green Cardamom",
-    "Single Origin Coffee India",
-    "APEDA Certified Agro Exporter",
-    "Agro Products South India",
-    "Bulk Agro Importer",
+    "Mirchi Chaats",
+    "Best Chaat Shop in Coimbatore",
+    "Vysial Street Town Hall Chaats",
+    "Masala Puri Coimbatore",
+    "Bhel Puri Coimbatore",
+    "Dahi Puri Coimbatore",
+    "Cheese Pav Bhaji Coimbatore",
+    "Mirchi Chaats Franchise",
+    "Coimbatore Street Food",
   ],
-  authors: [{ name: "HarGi Agro Products Private Limited" }],
-  creator: "HarGi Agro Products Private Limited",
+  authors: [{ name: "Mirchi Chaats Coimbatore" }],
+  creator: "Mirchi Chaats",
   openGraph: {
-    title: "HarGi Agro Products — Premium Agro Products Exporter from India",
+    title: "MIRCHI CHAATS — Hot, Tangy & Crunchy | Coimbatore",
     description:
-      "Natural Agro Products, Sourced with Care. Quality coconut products, traditional jaggery, authentic Indian spices, and single-origin coffee exported worldwide.",
-    url: "https://hagitechsol.com/",
-    siteName: "HarGi Agro Products",
+      "Freshly prepared, tasty and affordable Indian street food in Town Hall, Coimbatore. Direct ordering & franchise partnerships.",
+    siteName: "Mirchi Chaats",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f5132",
+  themeColor: "#DC2626",
   width: "device-width",
   initialScale: 1,
 };
@@ -51,7 +46,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#f4f8f4] text-[#212529] antialiased min-h-screen">
+      <body className="bg-white text-[#1E0B0E] antialiased min-h-screen">
         <DevAutoRefresh />
         <SmoothScrollProvider>
           <TabProvider>

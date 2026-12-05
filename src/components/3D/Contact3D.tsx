@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, Mail, Clock, ArrowRight } from "lucide-react";
+import { Phone, MapPin, Star, ArrowRight } from "lucide-react";
 import { FlowingMenu } from "@/components/UI/FlowingMenu";
 import PixelCard from "@/components/UI/PixelCard";
 import BorderGlow from "@/components/UI/BorderGlow";
+import { MIRCHI_BRAND } from "@/data/mirchiData";
 
 export const Contact3D: React.FC = () => {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     phone: "",
-    requirement: "",
+    enquiryType: "Direct Food Order / Party Bulk",
+    message: "",
   });
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -19,209 +20,220 @@ export const Contact3D: React.FC = () => {
     e.preventDefault();
     setSubmitted(true);
 
-    const text = `New Export Inquiry for HarGi Agro Products:\n- Name: ${formData.name}\n- Email: ${formData.email}\n- Phone: ${formData.phone}\n- Requirement: ${formData.requirement}`;
-
+    const text = `🌶️ New Enquiry for MIRCHI CHAATS (Coimbatore):\n- Name: ${formData.name}\n- Phone: ${formData.phone}\n- Type: ${formData.enquiryType}\n- Message: ${formData.message}`;
     const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/917779955393?text=${encoded}`, "_blank");
+    window.open(`https://wa.me/${MIRCHI_BRAND.primaryWhatsapp}?text=${encoded}`, "_blank");
   };
 
   const flowingMenuItems = [
     {
-      link: "tel:+917779955393",
-      text: "Direct Trade Call",
-      image: "/products/coconut.jpg",
+      link: `tel:+91${MIRCHI_BRAND.phones[2]}`,
+      text: "Call Town Hall Store",
+      image: "/sequence/frame_0001.png",
     },
     {
-      link: "https://wa.me/917779955393",
-      text: "WhatsApp Desk",
-      image: "/products/green-cardamom.jpg",
+      link: `https://wa.me/${MIRCHI_BRAND.primaryWhatsapp}`,
+      text: "WhatsApp Direct Order",
+      image: "/sequence/frame_0048.png",
     },
     {
-      link: "mailto:info@hagitechsol.com",
-      text: "Email Inquiries",
-      image: "/products/specialty-coffee.png",
+      link: "#menu",
+      text: "Hot, Tangy & Crunchy Menu",
+      image:
+        "https://images.openai.com/static-rsc-4/zbgHEt20lOJNdwZV1GZo6i26Bs4q-WzDeO2OLrHfeu4rWzBWJ651X2MPbPgrdQOi5Pj7sb4fJGTNU_qKjPk1bddmf9peCt7I3JFeCsmbqRYVqQVk-a9zcmgU7A-7hDoXR3aYRMniE4LbWLw3vk6TZ_SDhtrIqHaaZ0Mg6QvXb7I?purpose=inline",
     },
     {
-      link: "#products-catalog",
-      text: "61+ Agro Products",
-      image: "/products/black-pepper.jpg",
+      link: "#franchise",
+      text: "Franchise Partnerships",
+      image: "/sequence/frame_0095.png",
     },
   ];
 
   return (
     <section
       id="contact"
-      style={{ backgroundColor: "#f4f8f4" }}
-      className="relative w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-[#212529]"
+      style={{ backgroundColor: "#ffffff" }}
+      className="relative w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-[#1E0B0E]"
     >
       <div className="max-w-5xl mx-auto space-y-16">
         {/* Header */}
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f5132] font-sans">
-            Contact Us
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFDE00] border border-[#DC2626] text-xs font-black text-[#1E0B0E]">
+            <Star className="w-3.5 h-3.5 fill-[#DC2626] text-[#DC2626]" />
+            <span>4.3/5 Rating • 502 Google Reviews</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#DC2626] font-sans">
+            Visit &amp; Contact Us
           </h2>
-          <p className="text-xs sm:text-sm text-[#495057] font-sans leading-relaxed">
-            We&apos;re here to help with your bulk coconut product requirements. Reach out today for quotes,
-            samples, or partnership opportunities.
+          <p className="text-xs sm:text-sm text-[#4A2C30] font-semibold leading-relaxed">
+            Craving fresh chaats in Coimbatore or looking to start a Mirchi Chaats franchise?
+            Reach our Town Hall store directly.
           </p>
         </div>
 
         {/* Split Card Container with BorderGlow */}
         <BorderGlow
           edgeSensitivity={35}
-          glowColor="145 80 50"
+          glowColor="45 100 50"
           backgroundColor="#ffffff"
           borderRadius={24}
           glowRadius={40}
           glowIntensity={1.2}
           coneSpread={28}
           animated={true}
-          colors={["#10b981", "#84cc16", "#059669"]}
+          colors={["#FFDE00", "#DC2626", "#F59E0B"]}
           className="max-w-4xl mx-auto shadow-xl"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 w-full bg-white rounded-3xl overflow-hidden">
-            {/* Left Column: Forest Green Info Box with Interactive Pixel Shimmer */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 w-full bg-white rounded-3xl overflow-hidden border-2 border-[#FFDE00]">
+            {/* Left Column: Dark Chilli Info Box with Interactive Pixel Shimmer */}
             <div className="lg:col-span-5 relative">
               <PixelCard
                 variant="default"
-                colors="#ffffff,#a7f3d0,#4ade80,#10b981,#34d399"
+                colors="#FFDE00,#DC2626,#FACC15,#ffffff,#EF4444"
                 speed={45}
                 gap={7}
-                className="w-full h-full bg-[#0f5132] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden rounded-none"
+                className="w-full h-full bg-[#1E0B0E] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden rounded-none"
               >
-                {/* Decorative Subtle Background Circles */}
-                <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-white/5 rounded-full pointer-events-none" />
-                <div className="absolute top-1/2 -right-12 w-40 h-40 bg-white/5 rounded-full pointer-events-none" />
-
-                <div className="space-y-8 relative z-10">
+                <div className="space-y-7 relative z-10">
                   <div>
-                    <h3 className="text-2xl font-bold font-sans tracking-tight text-white">
-                      HarGi Agro Products
+                    <div className="text-[11px] font-black uppercase tracking-widest text-[#FFDE00] mb-1">
+                      Coimbatore Flagship Store
+                    </div>
+                    <h3 className="text-2xl font-black font-sans tracking-tight text-white">
+                      MIRCHI CHAATS
                     </h3>
+                    <p className="text-xs text-[#FFDE00] font-bold mt-0.5">
+                      Hot, Tangy &amp; Crunchy
+                    </p>
                   </div>
 
-                  {/* Direct Phone */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-white/10 text-white flex-shrink-0">
+                  {/* Store Location */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[#DC2626] text-[#FFDE00] flex-shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        {MIRCHI_BRAND.address}
+                      </div>
+                      <div className="text-xs text-white/80 mt-0.5">
+                        {MIRCHI_BRAND.city} - {MIRCHI_BRAND.pincode}, {MIRCHI_BRAND.state}, {MIRCHI_BRAND.country}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Direct Hotlines */}
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-[#FFDE00] text-[#1E0B0E] flex-shrink-0">
                       <Phone className="w-5 h-5" />
                     </div>
-                    <div>
-                      <a
-                        href="tel:+917779955393"
-                        className="text-base font-bold text-white hover:text-emerald-200 transition-colors block"
-                      >
-                        +91 77799 55393
-                      </a>
-                      <div className="text-xs text-white/70 mt-0.5">Direct Contact</div>
-                    </div>
-                  </div>
-
-                  {/* Email */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-white/10 text-white flex-shrink-0">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <a
-                        href="mailto:info@hagitechsol.com"
-                        className="text-sm font-semibold text-white hover:text-emerald-200 transition-colors block break-all"
-                      >
-                        info@hagitechsol.com
-                      </a>
-                      <div className="text-xs text-white/70 mt-0.5">General Enquiries</div>
-                    </div>
-                  </div>
-
-                  {/* Business Hours */}
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-white/10 text-white flex-shrink-0">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-white">Business Hours</div>
-                      <div className="text-xs text-white/80 mt-1">
-                        Mon – Sat: 9:00 AM – 6:00 PM IST
+                    <div className="space-y-1">
+                      <div className="text-xs font-black uppercase tracking-wider text-[#FFDE00]">
+                        Order &amp; Franchise Hotlines
                       </div>
-                      <div className="text-xs text-white/80">Sunday: Closed</div>
+                      {MIRCHI_BRAND.phones.map((num) => (
+                        <a
+                          key={num}
+                          href={`tel:+91${num}`}
+                          className="text-sm font-bold text-white hover:text-[#FFDE00] transition-colors block"
+                        >
+                          +91 {num}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Google Rating Badge */}
+                  <div className="flex items-center gap-3 bg-white/10 border border-[#FFDE00]/40 rounded-2xl p-3.5">
+                    <Star className="w-6 h-6 text-[#FFDE00] fill-[#FFDE00] shrink-0" />
+                    <div>
+                      <div className="text-sm font-black text-white">
+                        {MIRCHI_BRAND.googleRating} / 5.0 on Google
+                      </div>
+                      <div className="text-[11px] text-white/75 font-semibold">
+                        Based on {MIRCHI_BRAND.googleReviewsCount} verified customer reviews
+                      </div>
                     </div>
                   </div>
                 </div>
               </PixelCard>
             </div>
 
-            {/* Right Column: Clean White Form */}
+            {/* Right Column: Direct Order & Franchise Enquiry Form */}
             <div className="lg:col-span-7 bg-white p-8 sm:p-10 flex flex-col justify-center">
-              <h3 className="text-xl sm:text-2xl font-bold text-[#212529] font-sans mb-6">
-                Send Your Enquiry
+              <h3 className="text-xl sm:text-2xl font-black text-[#1E0B0E] font-sans mb-6">
+                Send Direct Order or Franchise Enquiry
               </h3>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#495057] mb-1.5">
-                    Your Full Name *
+                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#4A2C30] mb-1.5">
+                    Your Name *
                   </label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Your Full Name"
-                    className="w-full rounded-xl bg-[#f8fafc] border border-neutral-200 px-4 py-2.5 text-xs text-[#212529] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0f5132]/20 focus:border-[#0f5132] transition-all"
+                    placeholder="e.g. Karthik Raja"
+                    className="w-full rounded-xl bg-[#FFFDF5] border-2 border-[#FFDE00] px-4 py-2.5 text-xs font-bold text-[#1E0B0E] placeholder-[#4A2C30]/50 focus:outline-none focus:border-[#DC2626] transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#495057] mb-1.5">
-                    Your Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="Your Email Address"
-                    className="w-full rounded-xl bg-[#f8fafc] border border-neutral-200 px-4 py-2.5 text-xs text-[#212529] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0f5132]/20 focus:border-[#0f5132] transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#495057] mb-1.5">
-                    Your Phone Number (With Country Code)
+                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#4A2C30] mb-1.5">
+                    Phone / WhatsApp Number *
                   </label>
                   <input
                     type="tel"
+                    required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 9xxxxxxxxx"
-                    className="w-full rounded-xl bg-[#f8fafc] border border-neutral-200 px-4 py-2.5 text-xs text-[#212529] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0f5132]/20 focus:border-[#0f5132] transition-all"
+                    className="w-full rounded-xl bg-[#FFFDF5] border-2 border-[#FFDE00] px-4 py-2.5 text-xs font-bold text-[#1E0B0E] placeholder-[#4A2C30]/50 focus:outline-none focus:border-[#DC2626] transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#495057] mb-1.5">
-                    Your Requirement (Product, Quantity, Destination Country, Etc.) *
+                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#4A2C30] mb-1.5">
+                    Enquiry Type
+                  </label>
+                  <select
+                    value={formData.enquiryType}
+                    onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
+                    className="w-full rounded-xl bg-[#FFFDF5] border-2 border-[#FFDE00] px-4 py-2.5 text-xs font-bold text-[#1E0B0E] focus:outline-none focus:border-[#DC2626] transition-all"
+                  >
+                    <option value="Direct Food Order / Party Bulk">Direct Food Order / Party Bulk</option>
+                    <option value="Franchise Partnership">Franchise Partnership</option>
+                    <option value="Store Feedback">Store Feedback</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#4A2C30] mb-1.5">
+                    Message / Location Details *
                   </label>
                   <textarea
                     rows={3}
                     required
-                    value={formData.requirement}
-                    onChange={(e) => setFormData({ ...formData, requirement: e.target.value })}
-                    placeholder="Tell us about your requirement..."
-                    className="w-full rounded-xl bg-[#f8fafc] border border-neutral-200 p-3 text-xs text-[#212529] placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#0f5132]/20 focus:border-[#0f5132] transition-all resize-none"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Share your chaat order or preferred franchise location..."
+                    className="w-full rounded-xl bg-[#FFFDF5] border-2 border-[#FFDE00] p-3 text-xs font-bold text-[#1E0B0E] placeholder-[#4A2C30]/50 focus:outline-none focus:border-[#DC2626] transition-all resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white font-semibold text-xs transition-all shadow-sm hover:shadow cursor-pointer border-none mt-2"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-xs sm:text-sm border-2 border-[#FFDE00] transition-all shadow-md hover:shadow-lg cursor-pointer mt-2"
                 >
-                  <span>Send Enquiry</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Connect on WhatsApp</span>
+                  <ArrowRight className="w-4 h-4 text-[#FFDE00]" />
                 </button>
 
                 {submitted && (
-                  <p className="text-center text-xs font-semibold text-[#0f5132] pt-2">
-                    ✓ Opening direct WhatsApp trade chat...
+                  <p className="text-center text-xs font-bold text-[#DC2626] pt-2">
+                    ✓ Opening direct WhatsApp chat with Mirchi Chaats...
                   </p>
                 )}
               </form>
@@ -229,23 +241,21 @@ export const Contact3D: React.FC = () => {
           </div>
         </BorderGlow>
 
-        {/* ============================================================ */}
-        {/* Interactive 3D Flowing Menu Component for Fast Trade Reach    */}
-        {/* ============================================================ */}
+        {/* Interactive 3D Flowing Menu */}
         <div className="space-y-4 max-w-4xl mx-auto pt-4">
-          <div className="flex items-center justify-center text-xs font-bold uppercase tracking-wider text-[#0f5132]">
-            <span>Interactive Quick Trade &amp; Export Channels</span>
+          <div className="flex items-center justify-center text-xs font-black uppercase tracking-wider text-[#DC2626]">
+            <span>Quick Chaat &amp; Franchise Channels</span>
           </div>
 
-          <div className="h-[360px] sm:h-[400px] w-full rounded-3xl shadow-lg border border-neutral-200/80 overflow-hidden bg-white">
+          <div className="h-[360px] sm:h-[400px] w-full rounded-3xl shadow-lg border-2 border-[#FFDE00] overflow-hidden bg-white">
             <FlowingMenu
               items={flowingMenuItems}
               speed={14}
-              textColor="#0f5132"
-              bgColor="#ffffff"
-              marqueeBgColor="#0f5132"
-              marqueeTextColor="#ffffff"
-              borderColor="rgba(15, 81, 50, 0.12)"
+              textColor="#1E0B0E"
+              bgColor="#FFFDF5"
+              marqueeBgColor="#DC2626"
+              marqueeTextColor="#FFDE00"
+              borderColor="rgba(220, 38, 38, 0.15)"
             />
           </div>
         </div>
